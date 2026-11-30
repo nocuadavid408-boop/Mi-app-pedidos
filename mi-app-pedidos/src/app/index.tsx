@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { BotonCantidad } from '@/components/boton-cantidad';
+import { ResumenPedido } from '@/components/resumen-pedido';
 
 const PRECIO_HAMBURGUESA = 18000;
 
@@ -24,11 +25,7 @@ export default function HomeScreen() {
         </ThemedView>
       </ThemedView>
 
-      <ThemedView style={styles.resumenCard}>
-        <ThemedText type="defaultSemiBold">Resumen del Pedido</ThemedText>
-        <ThemedText>Cantidad total: {cantidad}</ThemedText>
-        <ThemedText>Total a pagar: $ {(cantidad * PRECIO_HAMBURGUESA).toLocaleString('es-CO')} COP</ThemedText>
-      </ThemedView>
+      <ResumenPedido cantidad={cantidad} precio={PRECIO_HAMBURGUESA} />
     </ThemedView>
   );
 }
@@ -40,5 +37,4 @@ const styles = StyleSheet.create({
   precio: { fontSize: 16, opacity: 0.7, marginVertical: 10 },
   controles: { flexDirection: 'row', alignItems: 'center', gap: 15, backgroundColor: 'transparent' },
   cantidadTexto: { fontSize: 18, marginHorizontal: 10 },
-  resumenCard: { marginTop: 20, padding: 15, borderRadius: 8, width: '100%', borderStyle: 'dashed', borderWidth: 1, borderColor: '#2e7d32' },
 });
