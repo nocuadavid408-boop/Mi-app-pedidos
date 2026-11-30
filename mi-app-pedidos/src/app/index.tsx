@@ -18,11 +18,19 @@ export default function HomeScreen() {
           <TouchableOpacity style={styles.boton} onPress={() => setCantidad(cantidad > 0 ? cantidad - 1 : 0)}>
             <ThemedText style={styles.textoBoton}>-</ThemedText>
           </TouchableOpacity>
+
           <ThemedText style={styles.cantidadTexto}>{cantidad}</ThemedText>
+
           <TouchableOpacity style={styles.boton} onPress={() => setCantidad(cantidad + 1)}>
             <ThemedText style={styles.textoBoton}>+</ThemedText>
           </TouchableOpacity>
         </ThemedView>
+      </ThemedView>
+
+      <ThemedView style={styles.resumenCard}>
+        <ThemedText type="defaultSemiBold">Resumen del Pedido</ThemedText>
+        <ThemedText>Cantidad total: {cantidad}</ThemedText>
+        <ThemedText>Total a pagar: $ {cantidad * 18000} COP</ThemedText>
       </ThemedView>
     </ThemedView>
   );
@@ -37,4 +45,5 @@ const styles = StyleSheet.create({
   boton: { backgroundColor: '#2e7d32', paddingHorizontal: 15, paddingVertical: 8, borderRadius: 5 },
   textoBoton: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
   cantidadTexto: { fontSize: 18, marginHorizontal: 10 },
+  resumenCard: { marginTop: 20, padding: 15, borderRadius: 8, width: '100%', borderStyle: 'dashed', borderWidth: 1, borderColor: '#2e7d32' },
 });
