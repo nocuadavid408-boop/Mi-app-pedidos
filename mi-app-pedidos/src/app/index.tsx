@@ -13,7 +13,7 @@ export default function HomeScreen() {
         <Text style={styles.precio}>$ 18.000 COP</Text>
 
         <View style={styles.controles}>
-          <TouchableOpacity style={styles.boton} onPress={() => setCantidad(cantidad - 1)}>
+          <TouchableOpacity style={styles.boton} onPress={() => setCantidad(cantidad > 0 ? cantidad - 1 : 0)}>
             <Text style={styles.textoBoton}>-</Text>
           </TouchableOpacity>
 
