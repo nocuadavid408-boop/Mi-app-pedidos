@@ -3,6 +3,8 @@ import { StyleSheet, TouchableOpacity } from 'react-native';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 
+const PRECIO_HAMBURGUESA = 18000;
+
 export default function HomeScreen() {
   const [cantidad, setCantidad] = useState(0);
 
@@ -12,7 +14,7 @@ export default function HomeScreen() {
 
       <ThemedView style={styles.card}>
         <ThemedText type="subtitle">Hamburguesa Clásica</ThemedText>
-        <ThemedText style={styles.precio}>$ 18.000 COP</ThemedText>
+        <ThemedText style={styles.precio}>$ {PRECIO_HAMBURGUESA.toLocaleString('es-CO')} COP</ThemedText>
 
         <ThemedView style={styles.controles}>
           <TouchableOpacity style={styles.boton} onPress={() => setCantidad(cantidad > 0 ? cantidad - 1 : 0)}>
@@ -30,7 +32,7 @@ export default function HomeScreen() {
       <ThemedView style={styles.resumenCard}>
         <ThemedText type="defaultSemiBold">Resumen del Pedido</ThemedText>
         <ThemedText>Cantidad total: {cantidad}</ThemedText>
-        <ThemedText>Total a pagar: $ {cantidad * 18000} COP</ThemedText>
+        <ThemedText>Total a pagar: $ {(cantidad * PRECIO_HAMBURGUESA).toLocaleString('es-CO')} COP</ThemedText>
       </ThemedView>
     </ThemedView>
   );
