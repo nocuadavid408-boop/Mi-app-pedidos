@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { StyleSheet, TouchableOpacity } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
+import { BotonCantidad } from '@/components/boton-cantidad';
 
 const PRECIO_HAMBURGUESA = 18000;
 
@@ -17,15 +18,9 @@ export default function HomeScreen() {
         <ThemedText style={styles.precio}>$ {PRECIO_HAMBURGUESA.toLocaleString('es-CO')} COP</ThemedText>
 
         <ThemedView style={styles.controles}>
-          <TouchableOpacity style={styles.boton} onPress={() => setCantidad(cantidad > 0 ? cantidad - 1 : 0)}>
-            <ThemedText style={styles.textoBoton}>-</ThemedText>
-          </TouchableOpacity>
-
+          <BotonCantidad simbolo="-" onPress={() => setCantidad(cantidad > 0 ? cantidad - 1 : 0)} />
           <ThemedText style={styles.cantidadTexto}>{cantidad}</ThemedText>
-
-          <TouchableOpacity style={styles.boton} onPress={() => setCantidad(cantidad + 1)}>
-            <ThemedText style={styles.textoBoton}>+</ThemedText>
-          </TouchableOpacity>
+          <BotonCantidad simbolo="+" onPress={() => setCantidad(cantidad + 1)} />
         </ThemedView>
       </ThemedView>
 
@@ -44,8 +39,6 @@ const styles = StyleSheet.create({
   card: { padding: 20, borderRadius: 10, width: '100%', alignItems: 'center', borderWidth: 1, borderColor: '#ccc' },
   precio: { fontSize: 16, opacity: 0.7, marginVertical: 10 },
   controles: { flexDirection: 'row', alignItems: 'center', gap: 15, backgroundColor: 'transparent' },
-  boton: { backgroundColor: '#2e7d32', paddingHorizontal: 15, paddingVertical: 8, borderRadius: 5 },
-  textoBoton: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
   cantidadTexto: { fontSize: 18, marginHorizontal: 10 },
   resumenCard: { marginTop: 20, padding: 15, borderRadius: 8, width: '100%', borderStyle: 'dashed', borderWidth: 1, borderColor: '#2e7d32' },
 });
