@@ -1,10 +1,26 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.nombreProducto}>Hamburguesa Clásica</Text>
-      <Text style={styles.precio}>$ 18.000 COP</Text>
+      <Text style={styles.titulo}>Mi App de Pedidos</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.nombreProducto}>Hamburguesa Clásica</Text>
+        <Text style={styles.precio}>$ 18.000 COP</Text>
+
+        <View style={styles.controles}>
+          <TouchableOpacity style={styles.boton}>
+            <Text style={styles.textoBoton}>-</Text>
+          </TouchableOpacity>
+
+          <Text style={styles.cantidadTexto}>0</Text>
+
+          <TouchableOpacity style={styles.boton}>
+            <Text style={styles.textoBoton}>+</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
     </View>
   );
 }
@@ -15,4 +31,8 @@ const styles = StyleSheet.create({
   card: { backgroundColor: '#fff', padding: 20, borderRadius: 10, width: '100%', alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.1, elevation: 3 },
   nombreProducto: { fontSize: 18, fontWeight: '600', marginBottom: 5 },
   precio: { fontSize: 16, color: '#666', marginBottom: 15 },
+  controles: { flexDirection: 'row', alignItems: 'center', gap: 15 },
+  boton: { backgroundColor: '#2e7d32', paddingHorizontal: 15, paddingVertical: 8, borderRadius: 5 },
+  textoBoton: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
+  cantidadTexto: { fontSize: 18, fontWeight: 'bold', marginHorizontal: 10 },
 });
