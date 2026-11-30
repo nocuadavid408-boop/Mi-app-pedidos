@@ -26,6 +26,10 @@ export default function HomeScreen() {
       </ThemedView>
 
       <ResumenPedido cantidad={cantidad} precio={PRECIO_HAMBURGUESA} />
+
+      <ThemedView style={styles.contenedorVaciar}>
+        <BotonCantidad simbolo="Vaciar pedido" onPress={() => setCantidad(0)} />
+      </ThemedView>
     </ThemedView>
   );
 }
@@ -37,4 +41,5 @@ const styles = StyleSheet.create({
   precio: { fontSize: 16, opacity: 0.7, marginVertical: 10 },
   controles: { flexDirection: 'row', alignItems: 'center', gap: 15, backgroundColor: 'transparent' },
   cantidadTexto: { fontSize: 18, marginHorizontal: 10 },
+  contenedorVaciar: { marginTop: 15, backgroundColor: 'transparent' },
 });
